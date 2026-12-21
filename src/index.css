@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy: #172554;
+  --color-royal: #2563EB;
+  --color-teal: #14B8A6;
+  --color-surface: #FFFFFF;
+  --color-canvas: #F8FAFC;
+  --color-ink: #0F172A;
+  --color-muted: #64748B;
+}
+
+:root {
+  --no-navy: #172554;
+  --no-royal: #2563EB;
+  --no-teal: #14B8A6;
+  --no-bg: #F8FAFC;
+  --no-surface: #FFFFFF;
+  --no-text: #0F172A;
+  --no-text-secondary: #64748B;
+  --no-border: rgba(15, 23, 42, 0.08);
+}
+
+.dark {
+  --no-bg: #0B1120;
+  --no-surface: #111B33;
+  --no-text: #F1F5F9;
+  --no-text-secondary: #94A3B8;
+  --no-border: rgba(241, 245, 249, 0.1);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--no-bg);
+    color: var(--no-text);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: var(--no-royal);
+  }
+
+  button:not(:disabled), a[href] {
+    cursor: pointer;
+  }
+}
+
+/* Subtle realistic book spine crease & depth */
+.book-jacket {
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 14px 28px -12px rgba(15, 23, 42, 0.22),
+    0 4px 10px -4px rgba(15, 23, 42, 0.12);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.book-jacket::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.18) 0%,
+    rgba(255, 255, 255, 0.14) 2.5%,
+    rgba(0, 0, 0, 0.08) 5%,
+    transparent 8%,
+    transparent 96%,
+    rgba(0, 0, 0, 0.08) 100%
+  );
+}
+
+.group:hover .book-jacket {
+  transform: translateY(-3px);
+  box-shadow:
+    0 20px 36px -14px rgba(15, 23, 42, 0.28),
+    0 6px 14px -6px rgba(15, 23, 42, 0.14);
+}
+
+.dark .book-jacket {
+  box-shadow:
+    0 16px 32px -14px rgba(0, 0, 0, 0.65),
+    0 4px 10px -4px rgba(0, 0, 0, 0.45);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .book-jacket,
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

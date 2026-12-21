@@ -1,0 +1,6 @@
+{
+  "name": "NOTEORBIT — Digital Bookstore & eBook Marketplace",
+  "description": "Discover, purchase, and read curated digital eBooks across technology, design, business, finance, and personal mastery on NOTEORBIT.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
